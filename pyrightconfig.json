@@ -1,0 +1,12 @@
+{
+  "include": [
+    "src",
+    "app.py",
+    "audio.py",
+    "test.py",
+    "test_text.py"
+  ],
+  "extraPaths": [
+    "src"
+  ]
+}
