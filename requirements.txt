@@ -1,31 +1,23 @@
-av==11.0.0
-einops
-timm
-flashy>=0.0.1
-hydra-core>=1.1
-hydra_colorlog
-julius
-num2words
-numpy<2.0.0
-sentencepiece
-spacy==3.7.6
-torchaudio>=2.2.0,<3.0.0
-accelerate
-tqdm
-huggingface_hub>=0.23.0,<1.0
-transformers>=4.41.0,<4.51.0  # Remote code compatibility for the vision model.
-xformers<0.0.23
-demucs
-librosa
-soundfile
-gradio
-streamlit
-Pillow
-torchmetrics
-encodec
-protobuf
-pesq
-pystoi
-torchdiffeq
-python-dotenv
-Jinja2
+# Core deep learning & model inference
+torch>=2.2.0
+torchaudio>=2.2.0
+diffusers>=0.30.0,<1.0.0
+torchsde>=0.2.6
+transformers>=4.41.0,<4.51.0  # Upper bound preserves Florence-2 custom code compatibility
+accelerate>=0.30.0
+safetensors>=0.4.3
+huggingface_hub>=0.23.0,<1.0.0
+
+# Model-specific tokenizers & vision backbones
+sentencepiece>=0.2.0
+protobuf>=4.25.0
+timm>=0.9.16
+einops>=0.7.0
+
+# Media processing, templating, configuration & UI
+numpy>=1.24.0,<2.0.0
+soundfile>=0.12.1
+Pillow>=10.0.0
+Jinja2>=3.1.0
+python-dotenv>=1.0.0
+streamlit>=1.35.0

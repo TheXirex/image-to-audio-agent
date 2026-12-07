@@ -1,11 +1,57 @@
 [project]
 name = "image-to-audio-agent"
-version = "0.1.0"
-description = ""
+version = "0.2.0"
+description = "Multimodal pipeline that generates realistic ambient soundscapes from images using Florence-2, Phi-3.5, and Stable Audio Open."
 readme = "README.md"
-requires-python = ">=3.10,<3.11"
-dependencies = []
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2.0",
+    "torchaudio>=2.2.0",
+    "diffusers>=0.30.0,<1.0.0",
+    "torchsde>=0.2.6",
+    "transformers>=4.41.0,<4.51.0",
+    "accelerate>=0.30.0",
+    "safetensors>=0.4.3",
+    "huggingface_hub>=0.23.0,<1.0.0",
+    "sentencepiece>=0.2.0",
+    "protobuf>=4.25.0",
+    "timm>=0.9.16",
+    "einops>=0.7.0",
+    "numpy>=1.24.0,<2.0.0",
+    "soundfile>=0.12.1",
+    "Pillow>=10.0.0",
+    "Jinja2>=3.1.0",
+    "python-dotenv>=1.0.0",
+    "streamlit>=1.35.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+    "pyright>=1.1.380",
+]
 
 [build-system]
 requires = ["hatchling>=1.27.0"]
 build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["core", "services", "pipeline"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+indent-width = 4
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pyright]
+include = ["core", "services", "pipeline", "tests", "app.py", "cli.py"]
+extraPaths = ["."]
+pythonVersion = "3.10"
